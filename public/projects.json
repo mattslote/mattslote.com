@@ -3,6 +3,21 @@
   "tagline": "Things I'm building on the side.",
   "projects": [
     {
+      "slug": "spokane-podcast",
+      "name": "Spokane Podcast",
+      "status": "Live",
+      "summary": "Podcast video production in Spokane and the Inland Northwest: recording, editing, clips and free publishing, with a cost estimator for planning a show.",
+      "tags": [
+        "website",
+        "video production",
+        "podcast"
+      ],
+      "updated": "2026-11-30",
+      "notes": [],
+      "link": "https://spopod.com",
+      "logo": "logos/spokane-podcast.png"
+    },
+    {
       "slug": "northwest-memorials",
       "name": "Northwest Memorials",
       "status": "Live",
