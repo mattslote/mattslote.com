@@ -73,6 +73,10 @@
     "slug": "caveman-waffles",
     "title": "Caveman Gluten-Free Waffles",
     "summary": "One bowl, whole eggs, no whipping. About 2 standard waffles per serving.",
+    "photo": {
+      "file": "caveman-waffles.jpg",
+      "alt": "A plate piled with golden waffles"
+    },
     "added": "2027-01-01",
     "servings": 8,
     "ingredients": [
