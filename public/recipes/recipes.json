@@ -1,5 +1,75 @@
 [
   {
+    "slug": "caramel-sauce",
+    "title": "Caramel Sauce",
+    "summary": "Made with corn syrup so it's less likely to turn grainy. Have everything measured before you start.",
+    "added": "2027-01-01",
+    "servings": 8,
+    "step": 2,
+    "ingredients": [
+      {
+        "amount": 1,
+        "unit": "cup",
+        "name": "granulated sugar"
+      },
+      {
+        "amount": 2,
+        "unit": "tbsp",
+        "name": "light corn syrup"
+      },
+      {
+        "amount": 0.25,
+        "unit": "cup",
+        "name": "water"
+      },
+      {
+        "amount": 0.5,
+        "unit": "cup",
+        "name": "heavy cream, warmed or at room temperature"
+      },
+      {
+        "amount": 4,
+        "unit": "tbsp",
+        "keepUnit": true,
+        "name": "unsalted butter, cubed"
+      },
+      {
+        "amount": 0.5,
+        "unit": "tsp",
+        "name": "sea salt"
+      },
+      {
+        "amount": 1,
+        "unit": "tsp",
+        "name": "vanilla"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Dissolve",
+        "text": "In a heavy, light-colored pan over medium heat, gently stir the sugar, corn syrup and water just until the sugar dissolves. Then stop stirring."
+      },
+      {
+        "title": "Boil to amber",
+        "text": "Turn up to medium-high and boil without stirring, only swirling the pan. It takes about 8 minutes, but go by color. Pull it off the heat as soon as it's deep amber."
+      },
+      {
+        "title": "Add cream and butter",
+        "text": "Off the heat, slowly whisk in the cream. It will bubble and steam hard, so keep your hands and face back. Whisk in the butter until smooth."
+      },
+      {
+        "title": "Finish",
+        "text": "Stir in the salt and vanilla. Let it cool, then pour into a jar. It thickens as it cools.",
+        "seconds": 600
+      }
+    ],
+    "notes": [
+      "Lots of bubbles while it boils is normal.",
+      "If it turns grainy before it colors, add 2 tbsp water and cover for a minute or two so the steam washes the sides. Brush the sides down with a wet brush, simmer until clear, then boil without stirring.",
+      "Keeps about 2 weeks in the fridge. Rewarm gently to pour."
+    ]
+  },
+  {
     "slug": "caveman-waffles",
     "title": "Caveman Gluten-Free Waffles",
     "summary": "One bowl, whole eggs, no whipping. About 2 standard waffles per serving.",
@@ -75,6 +145,205 @@
     "notes": [
       "Brown sugar browns fast, so run the iron a notch lower than usual.",
       "The 1-to-1 flour already has xanthan gum. Don't add more."
+    ]
+  },
+  {
+    "slug": "corn-tortillas",
+    "title": "Corn Tortillas",
+    "summary": "Six-inch tortillas from masa, water and salt. Works with the coarser Maseca tamal grind.",
+    "added": "2027-01-01",
+    "servings": 8,
+    "step": 4,
+    "unit": [
+      "tortilla",
+      "tortillas"
+    ],
+    "ingredients": [
+      {
+        "amount": 2,
+        "unit": "cup",
+        "name": "Maseca"
+      },
+      {
+        "amount": 1.25,
+        "unit": "cup",
+        "name": "warm water, plus a little more as needed"
+      },
+      {
+        "amount": 0.5,
+        "unit": "tsp",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mix",
+        "text": "Mix the masa and salt, stir in the water and knead about 2 minutes. It should feel like soft Play-Doh. If it cracks when pressed, add water a tablespoon at a time."
+      },
+      {
+        "title": "Rest",
+        "text": "Cover with a damp towel for 15 to 20 minutes, then check the texture again.",
+        "seconds": 900
+      },
+      {
+        "title": "Press",
+        "text": "Roll into golf-ball-sized balls and keep them covered. Press each between two sheets of plastic to about ⅛ inch."
+      },
+      {
+        "title": "Cook",
+        "text": "Use a dry cast iron pan over medium-high. Cook 30 to 45 seconds, flip for 60 seconds, then flip again for 15 to 20 seconds."
+      },
+      {
+        "title": "Steam",
+        "text": "Stack them in a towel so they stay soft."
+      }
+    ],
+    "notes": [
+      "Cracked edges mean the dough needs more water. Sticking to the plastic means it has too much.",
+      "No oil needed. For softer tortillas, knead 1 to 2 tbsp of oil or melted lard into an 8-tortilla batch."
+    ]
+  },
+  {
+    "slug": "gluten-free-crepes",
+    "title": "Gluten-Free Crepes",
+    "summary": "Enough for 6 people at about 3 each. The batter needs an hour in the fridge.",
+    "added": "2027-01-01",
+    "source": {
+      "name": "Mama Knows Gluten Free",
+      "url": "https://www.mamaknowsglutenfree.com/gluten-free-crepes/"
+    },
+    "servings": 20,
+    "step": 4,
+    "unit": [
+      "crepe",
+      "crepes"
+    ],
+    "ingredients": [
+      {
+        "amount": 5,
+        "name": "large eggs, room temperature"
+      },
+      {
+        "amount": 1.875,
+        "unit": "cup",
+        "name": "milk, room temperature"
+      },
+      {
+        "amount": 1.25,
+        "unit": "cup",
+        "name": "water"
+      },
+      {
+        "amount": 2.5,
+        "unit": "cup",
+        "name": "gluten-free flour with xanthan gum"
+      },
+      {
+        "amount": 5,
+        "unit": "tbsp",
+        "name": "sugar (skip for savory)"
+      },
+      {
+        "amount": 2.5,
+        "unit": "tsp",
+        "name": "vanilla (skip for savory)"
+      },
+      {
+        "amount": 7.5,
+        "unit": "tbsp",
+        "keepUnit": true,
+        "name": "unsalted butter, melted"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mix",
+        "text": "Beat the eggs, add everything else and mix for about a minute. The batter should be thin and smooth."
+      },
+      {
+        "title": "Chill",
+        "text": "Refrigerate for an hour so the crepes don't tear. It keeps up to 48 hours.",
+        "seconds": 3600
+      },
+      {
+        "title": "Cook",
+        "text": "Get a greased non-stick pan fully hot over medium. Swirl in ¼ cup of batter and cook 30 to 45 seconds, until the bottom browns."
+      },
+      {
+        "title": "Flip",
+        "text": "Cook about 30 seconds more. Keep finished crepes warm in a 200°F oven."
+      }
+    ],
+    "notes": [
+      "Bob's Red Mill 1-to-1 already has xanthan gum. If your flour doesn't, add ¼ tsp for every 8 crepes.",
+      "Spoon the flour into the cup and level it. Don't scoop.",
+      "Cold eggs or milk can make the melted butter clump."
+    ]
+  },
+  {
+    "slug": "gluten-free-pizza-dough",
+    "title": "Gluten-Free Pizza Dough",
+    "summary": "A double batch from Bob's Red Mill crust mix. Four 12-inch pizzas in about 1¼ to 1¾ hours.",
+    "added": "2027-01-01",
+    "servings": 4,
+    "unit": [
+      "pizza",
+      "pizzas"
+    ],
+    "ingredients": [
+      {
+        "amount": 2,
+        "unit": "lb",
+        "name": "Bob's Red Mill gluten-free pizza crust mix (1 lb per bag)"
+      },
+      {
+        "amount": 3,
+        "unit": "cup",
+        "name": "warm water, about 110°F"
+      },
+      {
+        "amount": 4,
+        "name": "large eggs"
+      },
+      {
+        "amount": 0.25,
+        "unit": "cup",
+        "name": "olive oil"
+      },
+      {
+        "amount": 5,
+        "unit": "tsp",
+        "name": "instant yeast"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mix",
+        "text": "Stir the yeast into the warm water and let it sit a few minutes. Mix in the eggs and oil, then the crust mix. It should be very sticky."
+      },
+      {
+        "title": "Rise",
+        "text": "Cover and leave it somewhere warm. Heat the oven to 425°F and oil the pans.",
+        "seconds": 1200
+      },
+      {
+        "title": "Shape",
+        "text": "Divide the dough, one piece per pizza. Spread it on the pans with wet or oiled hands."
+      },
+      {
+        "title": "Bake bare",
+        "text": "Bake the crusts with nothing on them for 7 to 9 minutes.",
+        "seconds": 420
+      },
+      {
+        "title": "Top and bake",
+        "text": "Add sauce and toppings. Bake another 15 to 18 minutes, until the crust is golden brown.",
+        "seconds": 900
+      }
+    ],
+    "notes": [
+      "Two yeast packets come to about 4½ tsp, which is close enough for four pizzas.",
+      "To freeze crusts, stop after the bare bake. Thaw, top and finish baking later."
     ]
   }
 ]

@@ -55,6 +55,7 @@
   .step.done { background: var(--text); color: #fff; }
   .step.done .reset { color: var(--text); }
   .notes { margin: 0; padding-left: 20px; }
+  .credit { margin-top: 32px; }
   [hidden] { display: none !important; }
   @media (max-width: 420px) { ul.ing label { grid-template-columns: 24px 6.6em 1fr; } }
 </style>
@@ -105,6 +106,7 @@
   function amount(ing, scale) {
     if (ing.amount == null) return '';
     const n = ing.amount * scale;
+    if (ing.keepUnit) return frac(Math.max(1/2, roundTo(n, 1/2))) + ' ' + ing.unit;
     if (TSP[ing.unit]) return volume(n * TSP[ing.unit]);
     if (ing.unit) return (Math.round(n * 10) / 10) + ' ' + ing.unit;
     return frac(Math.max(1/2, roundTo(n, 1/2)));
@@ -188,13 +190,14 @@
   function showRecipe(r) {
     document.title = r.title;
     let servings = r.servings;
+    const step = r.step || 1, unit = r.unit || ['serving', 'servings'];
     const back = el('a', 'back', '← All recipes'); back.href = '#';
 
     const bar = el('div', 'servings');
     const less = el('button', null, '−'), more = el('button', null, '+'), out = el('output');
     less.type = more.type = 'button';
-    less.setAttribute('aria-label', 'Fewer servings');
-    more.setAttribute('aria-label', 'More servings');
+    less.setAttribute('aria-label', 'Make less');
+    more.setAttribute('aria-label', 'Make more');
     bar.append(less, out, more);
 
     const ul = el('ul', 'ing');
@@ -206,12 +209,12 @@
       return amt;
     });
     const draw = () => {
-      out.textContent = servings + (servings === 1 ? ' serving' : ' servings');
-      less.disabled = servings <= 1; more.disabled = servings >= 48;
-      r.ingredients.forEach((ing, i) => { amounts[i].textContent = amount(ing, servings / r.servings); });
+      out.textContent = servings + ' ' + unit[servings === 1 ? 0 : 1];
+      less.disabled = servings - step < 1; more.disabled = servings + step > 48;
+      r.ingredients.forEach((ing, i) => { amounts[i].textContent = amount(ing, servings / r.servings).replace(/ (?!\+)/g, '\u00a0').replace(/\+\u00a0/g, '+ '); });
     };
-    less.onclick = () => { servings--; draw(); };
-    more.onclick = () => { servings++; draw(); };
+    less.onclick = () => { servings -= step; draw(); };
+    more.onclick = () => { servings += step; draw(); };
     draw();
 
     const ol = el('ol', 'steps');
@@ -228,6 +231,12 @@
       const notes = el('ul', 'notes');
       r.notes.forEach(n => notes.append(el('li', null, n)));
       app.append(el('h2', null, 'Notes'), notes);
+    }
+    if (r.source) {
+      const credit = el('p', 'sub credit', 'Adapted from '), a = el('a', null, r.source.name);
+      a.href = r.source.url; a.rel = 'noopener';
+      credit.append(a);
+      app.append(credit);
     }
   }
 
