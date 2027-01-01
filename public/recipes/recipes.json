@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "caveman-waffles",
+    "title": "Caveman Gluten-Free Waffles",
+    "summary": "One bowl, whole eggs, no whipping. About 2 standard waffles per serving.",
+    "added": "2027-01-01",
+    "servings": 6,
+    "ingredients": [
+      {
+        "amount": 3,
+        "unit": "cup",
+        "name": "Bob's Red Mill gluten-free 1-to-1 flour"
+      },
+      {
+        "amount": 1.5,
+        "unit": "tbsp",
+        "name": "baking powder"
+      },
+      {
+        "amount": 0.25,
+        "unit": "cup",
+        "name": "brown sugar"
+      },
+      {
+        "amount": 3,
+        "unit": "tbsp",
+        "name": "white sugar"
+      },
+      {
+        "amount": 0.75,
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": 3,
+        "name": "large eggs"
+      },
+      {
+        "amount": 2.5,
+        "unit": "cup",
+        "name": "milk"
+      },
+      {
+        "amount": 0.75,
+        "unit": "cup",
+        "name": "butter, melted"
+      },
+      {
+        "amount": 2,
+        "unit": "tsp",
+        "name": "vanilla"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mix",
+        "text": "Mix everything in one bowl until smooth. There's no gluten, so you can't overmix it."
+      },
+      {
+        "title": "Rest",
+        "text": "Let the batter rest while the waffle iron heats. This keeps the waffles from turning out gritty.",
+        "seconds": 600
+      },
+      {
+        "title": "Cook",
+        "text": "Grease the iron well. Cook on medium until the steam mostly stops. Go by the steam, not the color, and don't open it early.",
+        "seconds": 300
+      },
+      {
+        "title": "Crisp",
+        "text": "Cool on a rack for a minute so they crisp up. Keep extras warm in a 200°F oven.",
+        "seconds": 60
+      }
+    ],
+    "notes": [
+      "Brown sugar browns fast, so run the iron a notch lower than usual.",
+      "The 1-to-1 flour already has xanthan gum. Don't add more."
+    ]
+  }
+]

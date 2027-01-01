@@ -27,3 +27,8 @@ Live at https://mattslote-com.mattslote.workers.dev. Custom domain: Workers & Pa
 ```
 
 `link` is optional (leave empty to hide it). Cards sort by `updated`, newest first.
+
+## Recipes
+
+`public/recipes/` is the interactive recipe page at `/recipes`. Each recipe has its own link, `/recipes/#<slug>`.
+`recipes.json` is generated: edit recipes in the private `mattslote/recipes` repo and follow its README to rebuild it.

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipes | Matt Slote</title>
+<meta name="description" content="Matt Slote's recipes, with adjustable servings and step timers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fff; --surface: #eaeaee; --surface-2: #dcdce2; --line: #d6d6dc;
+    --text: #111; --muted: #555a60; --accent: #1470af; --accent-ink: #fff;
+    --radius: 10px; --max: 760px;
+    --sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 300 17px/1.6 var(--sans); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 40px 16px 80px; }
+  a { color: var(--accent); }
+  p, li, .name { text-wrap: pretty; }
+  .back { font-size: .95rem; text-decoration: none; display: inline-block; padding: 8px 0; }
+  h1 { font-size: 2rem; line-height: 1.15; font-weight: 500; letter-spacing: -0.01em; margin: 8px 0; text-wrap: balance; }
+  h2 { font-size: 1.25rem; font-weight: 500; line-height: 1.2; margin: 40px 0 12px; }
+  .sub { margin: 0; color: var(--muted); }
+  .grid { display: grid; gap: 16px; margin-top: 32px; }
+  .card { display: block; background: var(--surface); border-radius: var(--radius); padding: 20px 24px; text-decoration: none; color: inherit; }
+  .card:hover { background: var(--surface-2); }
+  .card h2 { margin: 0 0 4px; }
+  .card p { margin: 0; color: var(--muted); }
+
+  button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .servings { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
+  .servings button { width: 48px; height: 48px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-size: 1.5rem; line-height: 1; }
+  .servings button:disabled { opacity: .4; cursor: default; }
+  .servings output { font-weight: 500; min-width: 7.5em; text-align: center; }
+
+  ul.ing { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  ul.ing label { display: grid; grid-template-columns: 24px 8.5em 1fr; gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  ul.ing input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); align-self: center; }
+  .amt { font-weight: 500; }
+  input:checked ~ span { color: var(--muted); text-decoration: line-through; }
+
+  ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .step { background: var(--surface); border-radius: var(--radius); padding: 18px 20px; }
+  .step h3 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 500; }
+  .step p { margin: 0; }
+  .timer { display: flex; gap: 8px; margin-top: 14px; }
+  .timer button { min-height: 48px; border-radius: 8px; border: 0; padding: 0 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .timer .go { background: var(--accent); color: var(--accent-ink); min-width: 10em; }
+  .timer .reset { background: var(--bg); }
+  .step.done { background: var(--text); color: #fff; }
+  .step.done .reset { color: var(--text); }
+  .notes { margin: 0; padding-left: 20px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 420px) { ul.ing label { grid-template-columns: 24px 6.6em 1fr; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="app"><p class="sub">Loading…</p></main>
+<script>
+  const app = document.getElementById('app');
+  let recipes = [], timers = [], audio = null, wakeLock = null;
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // ---- amounts ----
+  const FRACTIONS = [[0, ''], [1/8, '⅛'], [1/4, '¼'], [1/3, '⅓'], [3/8, '⅜'], [1/2, '½'], [5/8, '⅝'], [2/3, '⅔'], [3/4, '¾'], [7/8, '⅞']];
+  function frac(n) {
+    const whole = Math.floor(n + 1e-6), rest = Math.max(0, n - whole);
+    const hit = FRACTIONS.find(f => Math.abs(f[0] - rest) < 0.01);
+    if (!hit) return String(Math.round(n * 100) / 100);
+    return whole ? whole + hit[1] : hit[1] || '0';
+  }
+  function roundTo(n, step) { return Math.round(n / step) * step; }
+
+  // Turns any cup/tbsp/tsp amount into measures you actually own.
+  function volume(tsp) {
+    tsp = tsp < 1 ? Math.max(1/8, roundTo(tsp, 1/8)) : tsp < 12 ? roundTo(tsp, 1/4) : roundTo(tsp, 1);
+    const parts = [];
+    if (tsp >= 12) {
+      const whole = Math.floor(tsp / 48);
+      const cup = [36, 32, 24, 16, 12, 0].find(c => c <= tsp - whole * 48);
+      const n = whole + cup / 48;
+      parts.push(frac(n) + (n > 1 ? ' cups' : ' cup'));
+      tsp -= whole * 48 + cup;
+    }
+    if (tsp >= 3) {
+      const tbsp = tsp % 1.5 === 0 ? tsp / 3 : Math.floor(tsp / 3);
+      parts.push(frac(tbsp) + ' tbsp');
+      tsp -= tbsp * 3;
+    }
+    if (tsp > 0) parts.push(frac(tsp) + ' tsp');
+    return parts.join(' + ');
+  }
+  const TSP = { tsp: 1, tbsp: 3, cup: 48 };
+  function amount(ing, scale) {
+    if (ing.amount == null) return '';
+    const n = ing.amount * scale;
+    if (TSP[ing.unit]) return volume(n * TSP[ing.unit]);
+    if (ing.unit) return (Math.round(n * 10) / 10) + ' ' + ing.unit;
+    return frac(Math.max(1/2, roundTo(n, 1/2)));
+  }
+
+  // ---- timers ----
+  function clock(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function beep() {
+    if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 300]);
+    if (!audio) return;
+    for (let i = 0; i < 6; i++) {
+      const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * 0.4;
+      o.frequency.value = 880;
+      g.gain.setValueAtTime(0.3, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+      o.connect(g).connect(audio.destination);
+      o.start(t); o.stop(t + 0.3);
+    }
+  }
+  function makeTimer(step, card) {
+    const t = { left: step.seconds, end: 0, state: 'idle' };
+    const box = el('div', 'timer'), go = el('button', 'go'), reset = el('button', 'reset', 'Reset');
+    go.type = reset.type = 'button';
+    t.draw = () => {
+      go.textContent = { idle: 'Start ' + clock(t.left), running: 'Pause ' + clock(t.left), paused: 'Resume ' + clock(t.left), done: '' }[t.state];
+      go.hidden = t.state === 'done';
+      reset.hidden = t.state === 'idle';
+      reset.textContent = t.state === 'done' ? "Time's up. Reset" : 'Reset';
+      card.classList.toggle('done', t.state === 'done');
+    };
+    t.tick = () => {
+      if (t.state !== 'running') return;
+      t.left = Math.max(0, Math.ceil((t.end - Date.now()) / 1000));
+      if (!t.left) { t.state = 'done'; beep(); }
+      t.draw();
+    };
+    go.onclick = () => {
+      try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {}
+      if (t.state === 'running') { t.tick(); if (t.state === 'running') t.state = 'paused'; }
+      else { t.end = Date.now() + t.left * 1000; t.state = 'running'; }
+      t.draw();
+    };
+    reset.onclick = () => { t.left = step.seconds; t.state = 'idle'; t.draw(); go.focus(); };
+    t.draw();
+    box.append(go, reset);
+    timers.push(t);
+    return box;
+  }
+  setInterval(() => timers.forEach(t => t.tick()), 250);
+
+  // ---- keep the screen on while a recipe is open ----
+  async function syncWake(on) {
+    try {
+      if (on && !wakeLock && document.visibilityState === 'visible') {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
+      } else if (!on && wakeLock) await wakeLock.release();
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', () => {
+    timers.forEach(t => t.tick());
+    syncWake(!!current());
+  });
+  document.addEventListener('click', () => syncWake(!!current()));
+
+  // ---- pages ----
+  function current() { return recipes.find(r => r.slug === decodeURIComponent(location.hash.slice(1))); }
+
+  function showList() {
+    document.title = 'Recipes | Matt Slote';
+    const back = el('a', 'back', '← All projects'); back.href = '/';
+    const grid = el('div', 'grid');
+    recipes.slice().sort((a, b) => a.title.localeCompare(b.title)).forEach(r => {
+      const c = el('a', 'card'); c.href = '#' + r.slug;
+      c.append(el('h2', null, r.title), el('p', null, r.summary || ''));
+      grid.append(c);
+    });
+    app.replaceChildren(back, el('h1', null, 'Recipes'), grid);
+  }
+
+  function showRecipe(r) {
+    document.title = r.title;
+    let servings = r.servings;
+    const back = el('a', 'back', '← All recipes'); back.href = '#';
+
+    const bar = el('div', 'servings');
+    const less = el('button', null, '−'), more = el('button', null, '+'), out = el('output');
+    less.type = more.type = 'button';
+    less.setAttribute('aria-label', 'Fewer servings');
+    more.setAttribute('aria-label', 'More servings');
+    bar.append(less, out, more);
+
+    const ul = el('ul', 'ing');
+    const amounts = r.ingredients.map(ing => {
+      const li = el('li'), label = el('label'), box = el('input'), amt = el('span', 'amt');
+      box.type = 'checkbox';
+      label.append(box, amt, el('span', 'name', ing.name));
+      li.append(label); ul.append(li);
+      return amt;
+    });
+    const draw = () => {
+      out.textContent = servings + (servings === 1 ? ' serving' : ' servings');
+      less.disabled = servings <= 1; more.disabled = servings >= 48;
+      r.ingredients.forEach((ing, i) => { amounts[i].textContent = amount(ing, servings / r.servings); });
+    };
+    less.onclick = () => { servings--; draw(); };
+    more.onclick = () => { servings++; draw(); };
+    draw();
+
+    const ol = el('ol', 'steps');
+    r.steps.forEach((s, i) => {
+      const li = el('li', 'step');
+      li.append(el('h3', null, (i + 1) + '. ' + s.title), el('p', null, s.text));
+      if (s.seconds) li.append(makeTimer(s, li));
+      ol.append(li);
+    });
+
+    app.replaceChildren(back, el('h1', null, r.title), el('p', 'sub', r.summary || ''), bar,
+      el('h2', null, 'Ingredients'), ul, el('h2', null, 'Steps'), ol);
+    if (r.notes && r.notes.length) {
+      const notes = el('ul', 'notes');
+      r.notes.forEach(n => notes.append(el('li', null, n)));
+      app.append(el('h2', null, 'Notes'), notes);
+    }
+  }
+
+  function route() {
+    timers = [];
+    const r = current();
+    r ? showRecipe(r) : showList();
+    syncWake(!!r);
+    scrollTo(0, 0);
+  }
+  addEventListener('hashchange', route);
+
+  fetch('/recipes/recipes.json', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => { recipes = data; route(); })
+    .catch(() => app.replaceChildren(el('p', 'sub', 'Could not load recipes.')));
+</script>
+</body>
+</html>
