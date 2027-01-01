@@ -148,62 +148,6 @@
     ]
   },
   {
-    "slug": "corn-tortillas",
-    "title": "Corn Tortillas",
-    "summary": "Six-inch tortillas from masa, water and salt. Works with the coarser Maseca tamal grind.",
-    "added": "2027-01-01",
-    "servings": 8,
-    "step": 4,
-    "unit": [
-      "tortilla",
-      "tortillas"
-    ],
-    "ingredients": [
-      {
-        "amount": 2,
-        "unit": "cup",
-        "name": "Maseca"
-      },
-      {
-        "amount": 1.25,
-        "unit": "cup",
-        "name": "warm water, plus a little more as needed"
-      },
-      {
-        "amount": 0.5,
-        "unit": "tsp",
-        "name": "salt"
-      }
-    ],
-    "steps": [
-      {
-        "title": "Mix",
-        "text": "Mix the masa and salt, stir in the water and knead about 2 minutes. It should feel like soft Play-Doh. If it cracks when pressed, add water a tablespoon at a time."
-      },
-      {
-        "title": "Rest",
-        "text": "Cover with a damp towel for 15 to 20 minutes, then check the texture again.",
-        "seconds": 900
-      },
-      {
-        "title": "Press",
-        "text": "Roll into golf-ball-sized balls and keep them covered. Press each between two sheets of plastic to about ⅛ inch."
-      },
-      {
-        "title": "Cook",
-        "text": "Use a dry cast iron pan over medium-high. Cook 30 to 45 seconds, flip for 60 seconds, then flip again for 15 to 20 seconds."
-      },
-      {
-        "title": "Steam",
-        "text": "Stack them in a towel so they stay soft."
-      }
-    ],
-    "notes": [
-      "Cracked edges mean the dough needs more water. Sticking to the plastic means it has too much.",
-      "No oil needed. For softer tortillas, knead 1 to 2 tbsp of oil or melted lard into an 8-tortilla batch."
-    ]
-  },
-  {
     "slug": "gluten-free-crepes",
     "title": "Gluten-Free Crepes",
     "summary": "Enough for 6 people at about 3 each. The batter needs an hour in the fridge.",
